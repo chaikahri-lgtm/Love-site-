@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Nidhu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  overflow: hidden;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+.layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.active {
+  display: flex;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* Slides */
+.slide {
+  display: none;
+}
+.slide.active {
+  display: block;
+}
+
+/* Photo styling */
+.photo {
+  width: 80%;
+  max-width: 300px;
+  border-radius: 20px;
+  margin-top: 20px;
+  animation: zoom 6s infinite alternate;
+}
+
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-800px);}
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- LAYER 1 -->
+<div class="layer active" id="layer1">
+  <h1>Good Morning Nidhu ❤️</h1>
+  <button onclick="nextLayer(2)">Enter 💌</button>
+</div>
+
+<!-- LAYER 2 -->
+<div class="layer" id="layer2">
+  <h1>Welcome My Love 💖</h1>
+  <button onclick="startExperience()">Go Live ✨</button>
+</div>
+
+<!-- LAYER 3 -->
+<div class="layer" id="layer3">
+
+  <div class="slide active">
+    <h2>How are you Nidhu? 💖</h2>
+  </div>
+
+  <!-- PHOTO SLIDE -->
+  <div class="slide">
+    <h2>My Nidhu ❤️</h2>
+    <!-- IMPORTANT: replace image name below -->
+    <img src="nidhu.jpg" class="photo">
+  </div>
+
+  <div class="slide">
+    <h2>You are my happiness 🌸</h2>
+  </div>
+
+  <div class="slide">
+    <h2>My peace, my everything ❤️</h2>
+  </div>
+
+  <button onclick="nextSlide()">Next ➡️</button>
+
+</div>
+
+<script>
+let currentSlide = 0;
+let slides = document.getElementsByClassName("slide");
+
+function nextLayer(n) {
+  document.querySelectorAll(".layer").forEach(l => l.classList.remove("active"));
+  document.getElementById("layer" + n).classList.add("active");
+}
+
+function startExperience() {
+  nextLayer(3);
+  document.getElementById("music").play();
+
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(heart);
+  }
+}
+
+function nextSlide() {
+  slides[currentSlide].classList.remove("active");
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add("active");
+}
+</script>
+
+</body>
+</html>
